@@ -11,7 +11,7 @@ from srag import relatorio
 from srag.agente import PROMPT, AgenteSRAG
 from srag.auditoria import Auditoria
 from srag.carga import carregar
-from srag.config import UFS, Config
+from srag.config import TEMPO_LIMITE_LLM, TENTATIVAS_LLM, UFS, Config
 from srag.ferramentas import criar_ferramentas
 from srag.guardrails import validar_foco
 from srag.metricas import RepositorioSRAG
@@ -21,7 +21,7 @@ from srag.noticias import criar_buscador
 
 def _criar_llm(modelo: str):
     try:
-        return init_chat_model(modelo)
+        return init_chat_model(modelo, timeout=TEMPO_LIMITE_LLM, max_retries=TENTATIVAS_LLM)
     except Exception as erro:  # modelo inválido, pacote do provedor ausente ou chave vazia
         raise ValueError(f"não foi possível iniciar o modelo {modelo!r}: {erro}") from erro
 
@@ -86,6 +86,7 @@ def main() -> int:
             return 0
         if not args.sem_llm and not config.modelo:
             raise ValueError("Defina MODELO_LLM no .env ou use --sem-llm.")
+        print("Gerando o relatório. Pode levar alguns minutos.", file=sys.stderr)
         print(gerar_relatorio(config, args.uf, args.foco, usar_llm=not args.sem_llm))
         return 0
     except (ValueError, FileNotFoundError) as erro:
