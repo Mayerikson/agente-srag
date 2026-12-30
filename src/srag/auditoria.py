@@ -1,6 +1,15 @@
 import json
+import os
 from datetime import UTC, datetime
 from pathlib import Path
+
+
+def ocultar_chaves(texto: str) -> str:
+    """Remove as chaves de API do ambiente que um provedor possa repetir na mensagem de erro."""
+    for nome, valor in os.environ.items():
+        if nome.endswith("_API_KEY") and valor:
+            texto = texto.replace(valor, "[chave oculta]")
+    return texto
 
 
 class Auditoria:

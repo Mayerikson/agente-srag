@@ -10,7 +10,7 @@ from langgraph.graph import END, START, StateGraph
 from langgraph.graph.message import add_messages
 from pydantic import ValidationError
 
-from srag.auditoria import Auditoria
+from srag.auditoria import Auditoria, ocultar_chaves
 from srag.config import MAX_CHAMADAS_FERRAMENTA, MAX_REVISOES
 from srag.ferramentas import ENTREGAR
 from srag.guardrails import revisar
@@ -96,7 +96,9 @@ class AgenteSRAG:
         try:
             resposta = self._llm.invoke(estado["messages"])
         except Exception as erro:  # cada provedor tem as próprias exceções
-            self._auditoria.registrar("falha_llm", erro=type(erro).__name__)
+            self._auditoria.registrar(
+                "falha_llm", erro=type(erro).__name__, detalhe=ocultar_chaves(str(erro))[:500]
+            )
             return {"falha": f"o modelo não respondeu ({type(erro).__name__})"}
         self._auditoria.registrar(
             "decisao_llm",

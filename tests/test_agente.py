@@ -123,6 +123,12 @@ def test_falha_do_llm_nao_impede_o_relatorio(rodar):
     assert "sem comentários do agente" in texto
 
 
+def test_auditoria_guarda_o_motivo_da_falha_sem_a_chave(rodar, monkeypatch):
+    monkeypatch.setenv("TESTE_API_KEY", "segredo-123")
+    *_, eventos = rodar(LLMRoteirizado(RuntimeError("429 cota excedida, chave segredo-123")))
+    assert eventos[-1]["detalhe"] == "429 cota excedida, chave [chave oculta]"
+
+
 def test_noticias_fora_do_ar(rodar):
     buscador = BuscadorFalso(erro=httpx.ConnectError("fora"))
     analise, *_ = rodar(LLMRoteirizado(CONSULTAS, entregar(noticias=())), buscador)
