@@ -60,6 +60,7 @@ CONSULTAS = chamar(
 
 def entregar(texto="Os casos subiram 100,0%.", noticias=("N1",)):
     args = {m: {"texto": "Leia com a ressalva."} for m in METRICAS}
+    args["vacinacao"]["texto"] = "Contra a covid-19, 100%. Contra a gripe, 0%."
     return chamar((ENTREGAR, args | {"resumo": {"texto": texto, "noticias": list(noticias)}}))
 
 

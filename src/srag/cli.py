@@ -33,11 +33,13 @@ def gerar_relatorio(
     repo = RepositorioSRAG(config.banco, uf)
     pasta = config.saida / f"{datetime.now():%Y%m%d-%H%M%S}_{uf or 'BR'}"
     auditoria = Auditoria(pasta)
+    buscador = criar_buscador(config.tavily_api_key)
     auditoria.registrar(
         "inicio",
         uf=uf,
         foco=foco,
         modelo=config.modelo if usar_llm else None,
+        noticias=type(buscador).__name__ if usar_llm else None,
         prompt_sha256=hashlib.sha256(PROMPT.encode()).hexdigest(),
         dados=repo.origem(),
         data_base=repo.data_base,
@@ -46,9 +48,7 @@ def gerar_relatorio(
     evidencias = Evidencias()
     analise, falha = None, "execução sem LLM"
     if usar_llm:
-        ferramentas = criar_ferramentas(
-            repo, criar_buscador(config.tavily_api_key), evidencias, auditoria
-        )
+        ferramentas = criar_ferramentas(repo, buscador, evidencias, auditoria)
         agente = AgenteSRAG(_criar_llm(config.modelo), ferramentas, evidencias, auditoria)
         analise, falha = agente.executar(uf, foco, repo.data_base)
 

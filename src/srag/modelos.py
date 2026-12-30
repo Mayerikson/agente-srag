@@ -44,6 +44,7 @@ class Evidencias:
     metricas: dict[str, dict] = field(default_factory=dict)
     consultas: list = field(default_factory=list)
     noticias: dict[str, Noticia] = field(default_factory=dict)
+    noticias_atuais: set[str] = field(default_factory=set)
     buscou_noticias: bool = False
 
     def adicionar_noticia(self, noticia: Noticia) -> str:

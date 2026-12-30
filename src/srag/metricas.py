@@ -171,7 +171,7 @@ class RepositorioSRAG:
             self._periodo,
         )
         return Metrica(
-            nome="Taxa de vacinação",
+            nome="Taxa de vacinação contra covid-19",
             valor=_percentual(covid, covid_info),
             numerador=covid,
             denominador=covid_info,

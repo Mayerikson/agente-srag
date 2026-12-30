@@ -92,10 +92,10 @@ O resultado depende do tamanho da janela. Com 14 dias, a mesma conta dá -30,2%.
 | Entrada | Só aceita UFs válidas. Limita o tamanho do foco e recusa instruções para o modelo. |
 | Ferramentas | Argumentos restritos a listas fechadas, banco somente leitura e limite de 20 consultas. |
 | Notícias | Aceita só domínios de uma lista e descarta textos com sinais de injeção de prompt. |
-| Saída | Recusa números que não apareceram nas consultas, notícias inexistentes, links e orientação de tratamento. |
+| Saída | Recusa números que não apareceram nas consultas, notícias inexistentes, links e orientação de tratamento. Exige que cada percentual de vacinação esteja junto da vacina certa e que o texto cite a situação atual. |
 | Falha | Após três recusas, ou se o LLM não responder, publica só os números e informa o motivo. |
 
-Limites conhecidos: a checagem confirma que o número existe nas consultas, não que foi usado na frase certa. Os filtros de injeção e de conduta médica usam padrões de texto e não pegam tudo. Os comentários ainda precisam de leitura humana.
+Limites conhecidos: fora da vacinação, a checagem confirma que o número existe nas consultas, não que foi usado na frase certa. Também não verifica se a notícia sustenta o que a frase diz. Os filtros de injeção e de conduta médica usam padrões de texto e não pegam tudo. Os comentários ainda precisam de leitura humana.
 
 ## Governança e transparência
 

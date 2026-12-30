@@ -87,6 +87,28 @@ def _numeros_sem_origem(texto: str, permitidos: set[float]) -> list[str]:
     return [n for n, valor in _numeros_do_texto(texto) if not tem_origem(n, valor)]
 
 
+def _vacina_trocada(texto: str, evidencias: Evidencias) -> list[str]:
+    """Cada percentual precisa estar na mesma frase que o nome da sua vacina."""
+    metrica = evidencias.metricas.get("vacinacao", {})
+    gripe = metrica.get("complementos", {}).get("vacinados_contra_gripe_percentual")
+    esperados = (
+        ("covid-19", metrica.get("valor"), r"covid"),
+        ("gripe", gripe, r"gripe|influenza"),
+    )
+    frases = re.split(r"(?<=[.!?])\s+", _normalizar(texto))
+    problemas = []
+    for vacina, valor, nome in esperados:
+        if valor is None:
+            continue
+        com_valor = [f for f in frases if valor in {n for _, n in _numeros_do_texto(f)}]
+        if not com_valor or not all(re.search(nome, f) for f in com_valor):
+            escrito = str(valor).replace(".", ",")
+            problemas.append(
+                f"vacinacao: informe {escrito}% como vacinação contra {vacina}, na mesma frase."
+            )
+    return problemas
+
+
 def revisar(analise: Analise, evidencias: Evidencias) -> list[str]:
     """Devolve os problemas encontrados. Lista vazia significa aprovado."""
     problemas = []
@@ -103,6 +125,14 @@ def revisar(analise: Analise, evidencias: Evidencias) -> list[str]:
         problemas.append(f"Notícias citadas que não existem: {', '.join(desconhecidas)}.")
     if evidencias.noticias and not citadas:
         problemas.append("Cite ao menos uma das notícias encontradas.")
+    if evidencias.noticias_atuais and not citadas & evidencias.noticias_atuais:
+        opcoes = ", ".join(sorted(evidencias.noticias_atuais))
+        problemas.append(f"resumo: diga como está a situação hoje, com a data, citando: {opcoes}.")
+
+    problemas += _vacina_trocada(analise.vacinacao.texto, evidencias)
+    uti = _normalizar(analise.uti.texto)
+    if "ocupacao de uti" in uti and "leitos" not in uti:
+        problemas.append("uti: explique que a taxa não mede a ocupação real dos leitos.")
 
     permitidos = set(_numeros_da_evidencia(evidencias.numericas()))
     for campo, texto in analise.textos().items():

@@ -66,9 +66,12 @@ def criar_ferramentas(
             if tem_injecao(f"{noticia.titulo} {noticia.resumo}"):
                 auditoria.registrar("noticia_bloqueada", url=noticia.url, motivo="injecao")
                 continue
+            codigo = evidencias.adicionar_noticia(noticia)
+            if periodo == "atual":
+                evidencias.noticias_atuais.add(codigo)
             resultado.append(
                 {
-                    "id": evidencias.adicionar_noticia(noticia),
+                    "id": codigo,
                     "titulo": noticia.titulo,
                     "fonte": noticia.fonte,
                     "data": str(noticia.data or "sem data"),

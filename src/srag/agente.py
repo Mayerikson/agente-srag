@@ -32,6 +32,9 @@ Regras:
   para "mil" ou "milhões".
 - Separe o que os dados mostram do que as notícias sugerem. Notícia não prova causa.
 - Diga o lugar de cada notícia (cidade, estado ou país) e não estenda ao Brasil um fato local.
+- Informe as duas vacinas, covid-19 e gripe, cada uma com o próprio percentual.
+- No resumo, inclua uma frase sobre a situação atual, com a data da notícia.
+- Desconfie da data de uma notícia quando o trecho indicar outra época.
 - Se a notícia vier sem trecho, afirme só o que está no título.
 - "A maioria" e "concentrou" só valem para mais de 50%.
 - Se as notícias forem de época diferente da dos dados, diga isso.
