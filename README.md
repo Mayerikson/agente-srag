@@ -3,7 +3,7 @@
 Prova de conceito para a Indicium HealthCare. Um agente consulta os dados de internação por Síndrome Respiratória Aguda Grave (SRAG) do Open DATASUS, busca notícias e gera um relatório com quatro métricas, dois gráficos e comentários sobre o cenário.
 
 - [Diagrama da arquitetura (PDF)](docs/arquitetura.pdf)
-- [Exemplo de relatório](exemplos/relatorio.md), só com números e gráficos (`--sem-llm`)
+- [Exemplo de relatório](exemplos/relatorio.md)
 
 ## Como rodar
 
@@ -22,7 +22,16 @@ srag relatorio --sem-llm                            # só números e gráficos
 
 O CSV não está no repositório: baixe em [Open DATASUS](https://dadosabertos.saude.gov.br/dataset/srag-2019-a-2026). Cada execução cria uma pasta em `saida/` com `relatorio.md`, os dois gráficos e `auditoria.jsonl`.
 
-O modelo é escolhido em `MODELO_LLM`, no formato `provedor:modelo`. Para um provedor que não seja a OpenAI, instale também o pacote dele, como `langchain-google-genai`.
+O modelo é escolhido em `MODELO_LLM`, no formato `provedor:modelo`. Para usar o Gemini, que tem plano gratuito, instale o pacote dele e ajuste o `.env`:
+
+```bash
+pip install langchain-google-genai
+```
+
+```
+MODELO_LLM=google_genai:gemini-3.8-flash
+GOOGLE_API_KEY=sua-chave
+```
 
 ## Como funciona
 

@@ -22,6 +22,7 @@ _CONDUTA_MEDICA = re.compile(
 )
 _LINK = re.compile(r"https?://|www\.|\]\(")
 _DATAS = re.compile(r"\b\d{1,2}/\d{1,2}(?:/\d{2,4})?\b|\b\d{4}-\d{2}-\d{2}\b|\b20[12]\d\b")
+_TAXA_POR_100_MIL = re.compile(r"\bpor 100 mil\b")
 # Ignora o 19 de "covid-19" e os dígitos de "H1N1", mas lê o 4,1 de "-4,1%".
 _NUMERO = re.compile(r"(?<![\w.,])(?<![^\W\d]-)\d+(?:[.,]\d+)*")
 
@@ -59,7 +60,8 @@ def _ler_numero(texto: str) -> float:
 
 
 def _numeros_do_texto(texto: str) -> list[tuple[str, float]]:
-    return [(n, _ler_numero(n)) for n in _NUMERO.findall(_DATAS.sub(" ", texto))]
+    texto = _TAXA_POR_100_MIL.sub(" ", _DATAS.sub(" ", texto))
+    return [(n, _ler_numero(n)) for n in _NUMERO.findall(texto)]
 
 
 def _numeros_da_evidencia(valor: object) -> Iterable[float]:

@@ -48,6 +48,8 @@ class RepositorioSRAG:
         if not banco.exists():
             raise FileNotFoundError(f"{banco} não existe. Rode `srag carga <csv>` antes.")
         self._con = duckdb.connect(str(banco), read_only=True)
+        if not self._linha("SELECT count(*) FROM duckdb_tables() WHERE table_name = 'casos'")[0]:
+            raise ValueError("O banco está vazio. Rode `srag carga <csv>` antes.")
         self.uf = uf
         self.data_base: date = self._linha("SELECT max(dt_digitacao) FROM casos")[0]
         self.primeira_data: date = self._linha("SELECT min(dt_sintomas) FROM casos")[0]

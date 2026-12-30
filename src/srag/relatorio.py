@@ -22,6 +22,8 @@ def _ambiente() -> Environment:
         "inteiro": formato.inteiro,
         "decimal": formato.decimal,
         "seguro": formato.texto_seguro,
+        "padronizar": formato.padronizar,
+        "sem_citacao_em": formato.sem_citacao_no_texto,
     }
     return env
 

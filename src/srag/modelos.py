@@ -1,3 +1,4 @@
+import re
 from dataclasses import dataclass, field
 
 from pydantic import BaseModel, Field
@@ -30,7 +31,10 @@ class Analise(BaseModel):
         return {campo: c.texto for campo, c in self._comentarios().items()}
 
     def noticias_citadas(self) -> set[str]:
-        return {n for c in self._comentarios().values() for n in c.noticias}
+        """Reúne as da lista e as escritas no meio do texto, como (N1)."""
+        comentarios = self._comentarios().values()
+        listadas = {n for c in comentarios for n in c.noticias}
+        return listadas | {n for c in comentarios for n in re.findall(r"\bN\d+\b", c.texto)}
 
 
 @dataclass

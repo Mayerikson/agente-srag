@@ -31,6 +31,7 @@ def evidencias():
         TEXTO,
         "Foram 30.747 casos de covid-19 e H1N1 até 26/06/2025.",
         "A variação foi de -4,1%, ou cerca de 4%.",
+        "A taxa foi de 4,1 óbitos por 100 mil habitantes.",
         "A influenza A respondeu por 74% dos óbitos em 2025.",
     ],
 )
@@ -45,6 +46,7 @@ def test_recusa_numeros_sem_origem(evidencias, texto):
 
 def test_recusa_noticia_inventada_e_falta_de_citacao(evidencias):
     assert "não existem: N7" in revisar(montar(noticias=["N7"]), evidencias)[0]
+    assert "não existem: N9" in revisar(montar(f"{TEXTO} (N9)"), evidencias)[0]
     assert "Cite ao menos uma" in revisar(montar(noticias=[]), evidencias)[0]
 
 

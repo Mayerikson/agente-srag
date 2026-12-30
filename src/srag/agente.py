@@ -28,9 +28,12 @@ Como trabalhar:
 4. Chame entregar_analise.
 
 Regras:
-- Copie os números exatamente como as ferramentas devolveram, com vírgula decimal. Não calcule
-  nem arredonde para "mil" ou "milhões".
+- Use os números que as ferramentas devolveram, com vírgula decimal. Não calcule nem arredonde
+  para "mil" ou "milhões".
 - Separe o que os dados mostram do que as notícias sugerem. Notícia não prova causa.
+- Diga o lugar de cada notícia (cidade, estado ou país) e não estenda ao Brasil um fato local.
+- Se a notícia vier sem trecho, afirme só o que está no título.
+- "A maioria" e "concentrou" só valem para mais de 50%.
 - Se as notícias forem de época diferente da dos dados, diga isso.
 - Respeite as ressalvas de cada métrica. Não chame a métrica de UTI de ocupação de leitos nem a
   de vacinação de cobertura da população.

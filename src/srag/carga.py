@@ -76,6 +76,9 @@ def _inserir_csv(con: duckdb.DuckDBPyConnection, csv: Path) -> None:
 
 
 def carregar(csvs: list[Path], banco: Path) -> dict:
+    ausentes = [str(c) for c in csvs if not c.is_file()]
+    if ausentes:
+        raise FileNotFoundError(f"arquivo não encontrado: {', '.join(ausentes)}")
     banco.parent.mkdir(parents=True, exist_ok=True)
     with duckdb.connect(str(banco)) as con:
         con.execute(f"CREATE TEMP TABLE bruto ({', '.join(f'{c} VARCHAR' for c in COLUNAS)})")

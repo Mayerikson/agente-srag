@@ -1,7 +1,8 @@
 {% macro comentario(campo) %}
 {% if analise %}
 {% set c = analise[campo] %}
-{{ c.texto | seguro }}{% if c.noticias %} ({{ c.noticias | join(", ") }}){% endif %}
+{% set restantes = c.noticias | sem_citacao_em(c.texto) %}
+{{ c.texto | padronizar | seguro }}{% if restantes %} ({{ restantes | join(", ") }}){% endif %}
 
 {% endif %}
 {% endmacro %}
