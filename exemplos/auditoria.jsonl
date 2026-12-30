@@ -1,0 +1,2 @@
+{"quando": "2026-12-30T01:00:37.460+00:00", "evento": "inicio", "uf": null, "foco": null, "modelo": null, "prompt_sha256": "b06e3bc3059b96aa8114e9da268f276c847881f70e777478703b214246b32161", "dados": [{"arquivo": "INFLUD25_DATASUS-Versao26-06-2025.csv", "sha256": "d15b3b4a6549c72c0ad665a56806994f413ca21dd869788cac5e6c89fb86d451"}], "data_base": "2025-06-26"}
+{"quando": "2026-12-30T01:00:37.669+00:00", "evento": "fim", "com_analise": false, "motivo_sem_analise": "execução sem LLM", "relatorio_sha256": "d373f18922a1be3ace09e6fbd0f5792e8a31e95c487b13be3847c24adb7ea6a8"}

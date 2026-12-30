@@ -1,0 +1,76 @@
+{% macro comentario(campo) %}
+{% if analise %}
+{% set c = analise[campo] %}
+{{ c.texto | seguro }}{% if c.noticias %} ({{ c.noticias | join(", ") }}){% endif %}
+
+{% endif %}
+{% endmacro %}
+{% macro conta(m) %}
+*{{ m.definicao }} {{ m.numerador | inteiro }} ÷ {{ m.denominador | inteiro }}.* {{ m.ressalva }}
+{% endmacro %}
+{% set aumento = metricas.aumento_casos %}
+{% set morte = metricas.mortalidade %}
+{% set uti = metricas.uti %}
+{% set vacina = metricas.vacinacao %}
+# Situação da SRAG: {{ repo.uf or "Brasil" }}
+
+Dados de {{ repo.inicio_periodo.strftime("%d/%m/%Y") }} a {{ repo.data_base.strftime("%d/%m/%Y") }}, com {{ repo.total_casos() | inteiro }} casos notificados. Gerado em {{ gerado_em.strftime("%d/%m/%Y às %H:%M") }}.
+
+| Métrica | Valor |
+|---|---|
+| Taxa de aumento de casos (28 dias) | **{{ aumento.valor | decimal }}%** |
+| Taxa de mortalidade (óbitos entre casos com desfecho) | **{{ morte.valor | decimal }}%** |
+| Taxa de ocupação de UTI (aproximação: internados que passaram por UTI) | **{{ uti.valor | decimal }}%** |
+| Taxa de vacinação contra covid-19 (entre os casos) | **{{ vacina.valor | decimal }}%** |
+| Taxa de vacinação contra gripe (entre os casos) | **{{ vacina.complementos.vacinados_contra_gripe_percentual | decimal }}%** |
+
+{% if analise %}
+{{ comentario("resumo") }}
+{% else %}
+> Relatório sem comentários do agente: {{ motivo }}. Os números e gráficos abaixo não dependem do modelo.
+
+{% endif %}
+## Aumento de casos
+
+{{ comentario("aumento_casos") }}
+*{{ aumento.definicao }} {{ aumento.numerador | inteiro }} casos contra {{ aumento.denominador | inteiro }}.* {{ aumento.ressalva }} Sem corrigir o atraso de digitação, a variação seria de {{ aumento.complementos.variacao_sem_corrigir_atraso | decimal }}%.
+
+![Casos por dia](casos_diarios.png)
+
+![Casos por mês](casos_mensais.png)
+
+{% if meses_sem_dados %}
+Os arquivos carregados não cobrem {{ meses_sem_dados }} dos 12 meses do gráfico.
+
+{% endif %}
+## Mortalidade
+
+{{ comentario("mortalidade") }}
+{{ conta(morte) }}
+{{- morte.complementos.casos_sem_desfecho_percentual | decimal }}% dos casos ainda não têm desfecho.
+{%- if "obitos_por_100_mil_habitantes" in morte.complementos %}
+ Em relação à população, foram {{ morte.complementos.obitos_por_100_mil_habitantes | decimal(2) }} óbitos por 100 mil habitantes no período.
+{%- endif %}
+
+
+## UTI
+
+{{ comentario("uti") }}
+{{ conta(uti) }}
+
+## Vacinação
+
+{{ comentario("vacinacao") }}
+{{ conta(vacina) }}
+
+{% if noticias %}
+## Notícias citadas
+
+{% for codigo, n in noticias.items() %}
+- **{{ codigo }}** [{{ n.titulo | seguro }}](<{{ n.url }}>). {{ n.fonte | seguro }}{% if n.data %}, {{ n.data.strftime("%d/%m/%Y") }}{% endif %}.
+{% endfor %}
+
+{% endif %}
+---
+
+Fonte dos dados: SIVEP-Gripe, Open DATASUS. {% if analise %}Os comentários foram escritos por um modelo de linguagem e passaram por checagem automática de números e fontes. {% endif %}Este relatório apoia a leitura do cenário e não substitui avaliação clínica ou epidemiológica.

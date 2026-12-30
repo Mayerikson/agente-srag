@@ -1,0 +1,49 @@
+digraph arquitetura {
+  graph [rankdir=TB, compound=true, fontname="Helvetica", fontsize=20, labelloc=t, nodesep=0.45, ranksep=0.65,
+         label="Arquitetura do agente de relatórios de SRAG\n ", pad=0.35, newrank=true]
+  node  [shape=box, style="filled,rounded", fontname="Helvetica", fontsize=12, color="#8a8a8a",
+         fillcolor=white, margin="0.18,0.12"]
+  edge  [fontname="Helvetica", fontsize=10, color="#555555", fontcolor="#444444"]
+
+  usuario [label="Usuário (linha de comando)\nUF e foco opcionais"]
+  entrada [label="Guardrail de entrada\nUF válida, tamanho e injeção no foco", fillcolor="#fdecc8"]
+
+  subgraph cluster_grafo {
+    label="Grafo do agente (LangGraph)"; fontsize=13; style="rounded,filled"; color="#b9cfe8"; fillcolor="#f3f8fe"
+    orq [label="Agente principal (orquestrador)\ndecide o que consultar e escreve os comentários", fillcolor="#cfe2f8"]
+    rev [label="Revisor (código)\nnúmeros, citações, links, conduta médica", fillcolor="#fdecc8"]
+    subgraph cluster_tools {
+      label="Ferramentas"; color="#c9c9c9"; fillcolor=white
+      t1 [label="consultar_metrica"]
+      t2 [label="consultar_serie"]
+      t3 [label="detalhar_casos"]
+      t4 [label="buscar_noticias"]
+    }
+  }
+
+  llm [label="LLM\n(provedor configurável)", fillcolor="#e4dcf5"]
+  banco [label="DuckDB, somente leitura\ncasos sem identificação", shape=cylinder, style=filled, fillcolor="#d8eedb"]
+  filtro [label="Filtro de notícias\nfontes confiáveis e injeção", fillcolor="#fdecc8"]
+  web [label="Google Notícias (RSS)\nou Tavily", shape=box, style="filled,rounded", fillcolor="#d8eedb"]
+  carga [label="Carga\nseleciona 13 de 194 colunas,\nagrupa idade, remove identificação"]
+  csv [label="CSV do SIVEP-Gripe\n(Open DATASUS)", shape=note, style=filled, fillcolor="#d8eedb"]
+  relat [label="Gerador do relatório\nvalores e gráficos vêm do banco"]
+  saida [label="relatorio.md + 2 gráficos", shape=note, style=filled]
+  audit [label="auditoria.jsonl\ndecisões, consultas, revisões, tokens", shape=note, style=filled, fillcolor="#eeeeee"]
+
+  usuario -> entrada -> orq
+  orq -> llm [dir=both, label="mensagens e\nchamadas de ferramenta"]
+  orq -> t2 [dir=both, label="consulta / resultado", lhead=cluster_tools]
+  orq -> rev [label="entrega"]
+  rev -> orq [label="recusada\n(até 3 entregas)", style=dashed]
+  t1 -> banco; t2 -> banco; t3 -> banco
+  t4 -> filtro [dir=both]
+  filtro -> web [dir=both]
+  csv -> carga -> banco
+  rev -> relat [label="aprovada, ou\nsó os números"]
+  banco -> relat [label="métricas e séries"]
+  relat -> saida
+  orq -> audit [style=dotted]; rev -> audit [style=dotted]
+  {rank=same; t1; t2; t3; t4}
+  {rank=same; orq; llm}
+}
