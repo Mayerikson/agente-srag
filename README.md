@@ -134,6 +134,17 @@ ruff check .
 
 Os testes usam dados fictícios e um LLM roteirizado, sem rede nem chave. Cobrem as métricas, os guardrails, a busca de notícias e o ciclo completo do agente.
 
+## O que observei nos testes
+
+O exemplo foi gerado com o gemini-3.5-flash-lite e notícias da Tavily, sem edição.
+O revisor recusou a primeira versão porque faltava a ressalva da UTI.
+
+Na leitura do texto, encontrei falhas que o revisor não pega:
+- a explicação para a diferença entre a métrica e a notícia N3 foi inventada pelo modelo;
+- a frase sobre vacinação cita a N1, mas o trecho não fala de vacina;
+- a N12 é uma página de busca, não uma matéria.
+
+
 ## Próximos passos
 
 - Cruzar com o CNES e com os dados de vacinação para medir ocupação e cobertura reais.
