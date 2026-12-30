@@ -144,6 +144,11 @@ Na leitura do texto, encontrei falhas que o revisor não pega:
 - a frase sobre vacinação cita a N1, mas o trecho não fala de vacina;
 - a N12 é uma página de busca, não uma matéria.
 
+## Uso de IA no desenvolvimento
+
+O código, os testes, o diagrama e a documentação foram desenvolvidos com o Claude.
+Eu configurei os serviços, executei o agente com o Gemini e a Tavily e usei os
+resultados para orientar as correções registradas no histórico.
 
 ## Próximos passos
 
